@@ -1,7 +1,9 @@
 import Card from './Card';
+import { useNavigate } from 'react-router-dom';
 
 const LandingPage = () => {
-
+  const navigate = useNavigate();
+  
   return (
     <div className='min-h-[calc(100vh-64px)] lg:px-14 sm:px-8 px-4'>
       <div className='flex flex-col lg:flex-row items-center justify-between gap-8 py-10'>
@@ -13,7 +15,9 @@ const LandingPage = () => {
             TinyLink streamlines the process of URL shortening, making sharing links effortless and efficient. With its user-friendly interface, TinyLink allows you to generate concise, easy-to-share URLs in seconds. Simplify your sharing experience with TinyLink today.
           </p>
           <div className='flex gap-3'>
-            <button className='bg-custom-gradient rounded-md w-40 py-2 text-white'>
+            <button 
+              onClick={() => navigate('/dashboard')}
+              className='bg-custom-gradient rounded-md w-40 py-2 text-white'>
             Manage Links
           </button>
           <button className='border border-btn-color w-40 rounded-md text-btn-color'>

@@ -14,11 +14,11 @@ export const useFetchMyShortUrls = (token) => {
       });
     },
     select: (data) => {
-      const sortedDate = data.data.sort(
+      const sortedByDate = data.data.sort(
         (a,b) => new Date(b.createdDate) - new Date(a.createdDate)
       );
 
-      return sortedDate;
+      return sortedByDate;
     },
     enabled: !!token,
     staleTime: 5000,

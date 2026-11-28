@@ -1,21 +1,20 @@
 import Graph from './Graph'
 import { useNavigate } from 'react-router-dom';
 import { useStoreContext } from '../../contextApi/ContextApi';
-import { useFetchTotalClicks } from '../../hooks/useQuery';
+import { useFetchMyShortUrls, useFetchTotalClicks } from '../../hooks/useQuery';
 import { useEffect, useState } from 'react';
+import { FaLink } from 'react-icons/fa';
 import ShortenPopup from './ShortenPopup';
+import ShortUrlList from './ShortUrlList';
 
 function DashboardLayout() {
-  const refetch = false;
   const { token } = useStoreContext();
-
   const [shortenPopup, setShortenPopup] = useState(false);
-
-
   const navigate = useNavigate();
 
+  const { isLoading, data: shortUrls, refetch } = useFetchMyShortUrls(token);
   const { isLoading: loader, data: totalClicks, isError } = useFetchTotalClicks(token);
-
+  //const shortUrls = [];
   useEffect(() => {
     if (isError) {
       navigate('/error');
@@ -53,6 +52,22 @@ function DashboardLayout() {
         setOpen={setShortenPopup}
         refetch={refetch}
       />
+      <div>
+        {!isLoading && shortUrls?.length === 0 ? (
+          <div className='flex justify-center'>
+            <div className='shadow-md px-8 py-6 mb-10 font-montserrat font-semibold rounded-md text-center'>
+              <h3>
+              You have not created any short link yet!&nbsp; <FaLink className='inline text-blue-500' />
+              </h3>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <ShortUrlList data={shortUrls}></ShortUrlList>
+          </div>
+        )
+      }
+      </div>
     </div>
   )
 }
