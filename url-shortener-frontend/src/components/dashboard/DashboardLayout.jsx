@@ -4,6 +4,7 @@ import { useStoreContext } from '../../contextApi/ContextApi';
 import { useFetchMyShortUrls, useFetchTotalClicks } from '../../hooks/useQuery';
 import { useEffect, useState } from 'react';
 import { FaLink } from 'react-icons/fa';
+import { RotatingLines } from 'react-loader-spinner';
 import ShortenPopup from './ShortenPopup';
 import ShortUrlList from './ShortUrlList';
 
@@ -12,9 +13,9 @@ function DashboardLayout() {
   const [shortenPopup, setShortenPopup] = useState(false);
   const navigate = useNavigate();
 
-  const { isLoading, data: shortUrls, refetch } = useFetchMyShortUrls(token);
-  const { isLoading: loader, data: totalClicks, isError } = useFetchTotalClicks(token);
-  //const shortUrls = [];
+  const { isLoading, data: shortUrls = [], refetch } = useFetchMyShortUrls(token);
+  const { isLoading: loader, data: totalClicks = [], isError } = useFetchTotalClicks(token);
+
   useEffect(() => {
     if (isError) {
       navigate('/error');
@@ -24,7 +25,22 @@ function DashboardLayout() {
   return (
     <div className="lg:px-14 sm:px-8 px-4 min-h-[calc(100vh-64px)]">
       {loader ? (
-        <p>Loading...</p>
+        <div className='flex min-h-[calc(100vh-64px)] justify-center'>
+          <div className='flex flex-col justify-center items-center'>
+            <RotatingLines
+              visible={true}
+              height="70"
+              width="70"
+              color="green"
+              strokeWidth="5"
+              animationDuration="0.75"
+              ariaLabel="rotating-lines-loading"
+              wrapperStyle={{}}
+              wrapperClass=""
+            />
+            <p>Please Wait..</p>
+          </div>
+        </div>
       ) : (
       <div className="lg:w-[90%] w-full mx-auto py-16">
         <div className='h-96'>
