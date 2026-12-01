@@ -43,7 +43,7 @@ function DashboardLayout() {
         </div>
       ) : (
       <div className="lg:w-[90%] w-full mx-auto py-16">
-        <div className='h-96'>
+        <div className='relative h-96'>
           {totalClicks.length === 0 && (
             <div className="absolute flex flex-col  justify-center sm:items-center items-end  w-full left-0 top-0 bottom-0 right-0 m-auto">
               <h1 className=" text-slate-800 font-serif sm:text-2xl text-[18px] font-bold mb-1">
@@ -55,7 +55,7 @@ function DashboardLayout() {
         </div>
         <div className='sm:text-end text-center'>
           <button 
-            className='bg-custom-gradient text-white rounded-md px-3 py-2'
+            className='bg-custom-gradient text-white rounded-md px-3 py-2 cursor-pointer'
             onClick={() => setShortenPopup(true)}
             >
               Shorten a new URL
