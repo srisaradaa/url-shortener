@@ -1,8 +1,21 @@
-import Card from './Card';
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useStoreContext } from '../contextApi/ContextApi';
+import ShortenPopup from './dashboard/ShortenPopup';
+import Card from './Card';
 
 const LandingPage = () => {
+  const [open, setOpen] = useState(false);
+const { token } = useStoreContext();
   const navigate = useNavigate();
+
+  const handleCreateShortLink = () => {
+  if (token) {
+    setOpen(true);
+  } else {
+    navigate('/login');
+  }
+};
   
   return (
     <div className='min-h-[calc(100vh-64px)] lg:px-14 sm:px-8 px-4'>
@@ -17,10 +30,12 @@ const LandingPage = () => {
           <div className='flex gap-3'>
             <button 
               onClick={() => navigate('/dashboard')}
-              className='bg-custom-gradient rounded-md w-40 py-2 text-white'>
+              className='bg-custom-gradient rounded-md w-40 py-2 text-white cursor-pointer'>
             Manage Links
           </button>
-          <button className='border border-btn-color w-40 rounded-md text-btn-color'>
+          <button
+            onClick={handleCreateShortLink}
+            className='border border-btn-color w-40 rounded-md text-btn-color cursor-pointer'>
             Create Short Link
           </button>
           </div>
@@ -55,6 +70,11 @@ const LandingPage = () => {
           />
         </div>
       </div>
+      <ShortenPopup
+        open={open}
+        setOpen={setOpen}
+        refetch={() => Promise.resolve()}
+      />
     </div>
   )
 }

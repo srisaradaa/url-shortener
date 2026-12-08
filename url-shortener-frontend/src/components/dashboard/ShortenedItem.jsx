@@ -92,7 +92,7 @@ const ShortenedItem = ({ originalUrl, shortUrl, clickCount, createdDate }) => {
         <CopyToClipboard text={`${import.meta.env.VITE_REACT_FRONT_END_URL + "/s/" + `${shortUrl}`}`}
           onCopy={() => setCopied(true)}>
           <button
-            className="bg-btn-color rounded-md px-5 py-2 text-white mr-2 cursor-pointer">
+            className="bg-[#AD526D] hover:bg-[#84364F] rounded-md px-5 py-2 text-white mr-2 cursor-pointer">
             {copied ? "Copied" : "Copy"}
             {copied 
             ? (
@@ -104,7 +104,7 @@ const ShortenedItem = ({ originalUrl, shortUrl, clickCount, createdDate }) => {
         </CopyToClipboard>
         <button
           onClick={() => analyticsHandler(shortUrl)}
-          className="text-white bg-rose-700 px-5 py-2 rounded-md cursor-pointer">
+          className="text-white bg-[#98445F] hover:bg-[#84364F] px-5 py-2 rounded-md cursor-pointer">
             Analytics&nbsp;
           <IoAnalyticsSharp className="inline" />
         </button>

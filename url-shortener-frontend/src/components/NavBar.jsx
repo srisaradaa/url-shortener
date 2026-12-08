@@ -57,9 +57,8 @@ const NavBar = () => {
             <li>
               <Link 
                 to='/register'
-                className="bg-green-600 text-white px-4 py-2 rounded-md"
               >
-                  Sign Up
+                  <button className="bg-emerald-700 text-white px-4 py-1 rounded-md">Sign Up</button>
               </Link>
             </li>
           )}

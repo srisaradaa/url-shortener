@@ -55,7 +55,7 @@ function LoginPage() {
         onSubmit={handleSubmit(loginHandler)}
         className='shadow-custom rounded-md w-90 sm:w-[450px] px-4 sm:px-8 py-8' 
       >
-        <h1 className='text-center font-serif font-bold text-btn-color text-2xl lg:text-3xl'>
+        <h1 className='text-center font-serif font-bold text-link-color text-2xl lg:text-3xl'>
           Login Here
         </h1>
         <hr className='mt-2 mb-5 text-gray-300' />
