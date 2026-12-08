@@ -16,6 +16,14 @@ const { token } = useStoreContext();
     navigate('/login');
   }
 };
+
+const handleManageLinks = () => {
+    if (token) {
+      navigate('/dashboard');
+    } else {
+      navigate('/login');
+    }
+  };
   
   return (
     <div className='min-h-[calc(100vh-64px)] lg:px-14 sm:px-8 px-4'>
@@ -29,7 +37,7 @@ const { token } = useStoreContext();
           </p>
           <div className='flex gap-3'>
             <button 
-              onClick={() => navigate('/dashboard')}
+              onClick={handleManageLinks}
               className='bg-custom-gradient rounded-md w-40 py-2 text-white cursor-pointer'>
             Manage Links
           </button>

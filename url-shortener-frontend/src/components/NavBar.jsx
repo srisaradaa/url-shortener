@@ -58,7 +58,7 @@ const NavBar = () => {
               <Link 
                 to='/register'
               >
-                  <button className="bg-emerald-700 text-white px-4 py-1 rounded-md">Sign Up</button>
+                  <button className="bg-emerald-700 text-white px-4 py-1 rounded-md cursor-pointer">Sign Up</button>
               </Link>
             </li>
           )}
@@ -67,7 +67,7 @@ const NavBar = () => {
             <li>
               <button
                 onClick={onLogOutHandler} 
-                className="bg-red-700 text-white px-4 py-1 rounded-md">
+                className="bg-red-700 text-white px-4 py-1 rounded-md cursor-pointer">
                   Log Out
               </button>
             </li>

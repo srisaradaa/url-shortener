@@ -59,7 +59,7 @@ const CreateNewShortUrl = ({ setOpen, refetch }) => {
   return (
     <div className='flex justify-center items-center bg-white rounded-md'>
       <form
-        className='px-10 py-9 shadow-custom'
+        className='px-10 py-9 shadow-custom relative'
         onSubmit={handleSubmit(createShortUrlHandler)}>
         <h1 className='font-bold text-center text-2xl'>
           Create New Short URL
@@ -87,7 +87,7 @@ const CreateNewShortUrl = ({ setOpen, refetch }) => {
           <button
             disabled={loader}
             onClick={() => setOpen(false)}
-            className='absolute top-59 right-140'>
+            className='absolute top-2 right-2'>
             <IoClose className='text-2xl text-slate-800 font-light' />
           </button>
         </Tooltip>
